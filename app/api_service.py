@@ -14,18 +14,18 @@ def error_response(message: str, status_code: int):
     )
 
 
-async def classify(name: str):
-    
+async def classify(name: str | None):
+
     if name is None or name.strip() == "":
         return error_response(
-            "Name query parameter is required", 
-            status_code=status.HTTP_400_BAD_REQUEST
+            "Missing or empty name parameter",
+            status_code=status.HTTP_400_BAD_REQUEST,
         )
 
     if not isinstance(name, str):
         return error_response(
             "Name must be a string",
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
         )
 
     try:
